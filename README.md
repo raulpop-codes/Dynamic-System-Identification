@@ -6,7 +6,6 @@
   <img src="https://img.shields.io/badge/MATLAB-0E2A1F?style=for-the-badge">
   <img src="https://img.shields.io/badge/Simulink-0E2A1F?style=for-the-badge">
   <img src="https://img.shields.io/badge/System%20Identification%20Toolbox-0E2A1F?style=for-the-badge">
-  <img src="https://img.shields.io/badge/LaTeX-0E2A1F?style=for-the-badge&logo=latex&logoColor=3FB27F">
 </p>
 
 Identification of two dynamic plants from input/output data alone: an **active suspension** (second-order, non-parametric methods) and a **piezoelectric HDD microactuator** (parametric models). Each experiment goes through excitation design, pre-processing, estimation and validation on the measured response — and, where possible, against a second, independent method.
@@ -112,7 +111,6 @@ A step experiment calibrates the PRBS, then four model structures are estimated 
 | Identification | System Identification Toolbox (`armax`, `bj`, `impulseest`, `ssest`) |
 | Signal processing | Signal Processing Toolbox (`butter`, `filtfilt`) |
 | Model analysis | Control System Toolbox (`tf`, `ss`, `lsim`, `bode`) |
-| Documentation | LaTeX |
 
 ## Repository layout
 
