@@ -29,6 +29,10 @@ The transfer-function simulation starts from zero initial conditions, which rais
 
 ![Transfer-function model validation](assets/suspension_chirp_validation_tf.png)
 
+## Limitations
+
+The resonance-peak formula assumes the swept sine passes slowly enough through resonance to reach a quasi-steady amplitude; too fast a sweep would underestimate `M_r` and bias `ζ`. The chirp's frequency range was calibrated against the plant's own cut-off to avoid this, and the 3.20 % validation error is the direct check that it worked — not a method-independent proof. That independent check is the [step-response experiment](../suspension-step-regression): a different excitation and a different estimator, on the same physical suspension, landing in the same error range.
+
 ## Files
 
 | File | Role |
