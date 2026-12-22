@@ -6,9 +6,10 @@
   <img src="https://img.shields.io/badge/MATLAB-0E2A1F?style=for-the-badge">
   <img src="https://img.shields.io/badge/Simulink-0E2A1F?style=for-the-badge">
   <img src="https://img.shields.io/badge/System%20Identification%20Toolbox-0E2A1F?style=for-the-badge">
+  <img src="https://img.shields.io/badge/LaTeX-0E2A1F?style=for-the-badge&logo=latex&logoColor=3FB27F">
 </p>
 
-Identification of two dynamic plants from input/output data alone: an **active suspension** (second-order, non-parametric methods) and a **piezoelectric HDD microactuator** (parametric models). Each experiment goes through excitation design, pre-processing, estimation and validation on the measured response.
+Identification of two dynamic plants from input/output data alone: an **active suspension** (second-order, non-parametric methods) and a **piezoelectric HDD microactuator** (parametric models). Each experiment goes through excitation design, pre-processing, estimation and validation on the measured response — and, where possible, against a second, independent method.
 
 <p align="center">
   <img src="hdd-parametric/assets/hdd_experiment.png" width="700" alt="HDD experiment: trapezoidal command with a superimposed PRBS and the measured head displacement">
@@ -18,13 +19,13 @@ Identification of two dynamic plants from input/output data alone: an **active s
 
 ---
 
-**Contents** · [Why this exists](#why-this-exists) · [Results](#results) · [Project parts](#project-parts) · [Tech stack](#tech-stack) · [Repository layout](#repository-layout) · [Getting started](#getting-started)
+**Contents** · [Why this exists](#why-this-exists) · [Results](#results) · [Validation & limitations](#validation--limitations) · [Project parts](#project-parts) · [Tech stack](#tech-stack) · [Repository layout](#repository-layout) · [Getting started](#getting-started)
 
 ---
 
 ## Why this exists
 
-Built alongside a university System Identification course. The plants are Simulink models treated as black boxes: only the recorded input and output are used to find a model, and every model has to be checked against data before it is trusted.
+Built alongside a university System Identification course. The plants are Simulink models treated as black boxes: only the recorded input and output are used to find a model, and every model has to be checked against data before it is trusted — never against how well it fits the data it was estimated on.
 
 The full write-up, with the theory behind each method, is in [`docs/Documentatie_proiect.pdf`](docs/Documentatie_proiect.pdf) (in Romanian).
 
@@ -52,7 +53,7 @@ Models estimated on one data window and validated on a second one (767 samples e
 | FIR, n_B = 363 | 80.33 % | 365 | fail | pass (borderline) |
 | State space, order 8 | 82.26 % | 89 | fail | borderline |
 
-ARMAX was selected. Its poles show the three resonance modes of the actuator:
+ARMAX was selected: it is the only structure to pass both residual tests, with the fewest parameters among the models within 0.5 points of the best FIT. Its poles show the three resonance modes of the actuator:
 
 | Mode | Natural frequency | Damping ratio |
 |---|---|---|
@@ -61,6 +62,15 @@ ARMAX was selected. Its poles show the three resonance modes of the actuator:
 | 3 | 1516 Hz | 0.031 |
 
 Residual tests use the 99 % confidence band drawn by MATLAB's `resid`.
+
+## Validation & limitations
+
+Every result above is checked against something other than its own fitting error:
+
+- **Two unrelated experiments on the same suspension.** Step-response regression and chirp resonance analysis estimate the same model from physically different excitations and different math (a straight-line fit to a logarithm vs. a gain/frequency read-off at resonance). Both clear the 10 % error threshold independently, which is a stronger claim than either error alone.
+- **Four model structures on the same microactuator data.** ARMAX, Box–Jenkins, FIR and a state-space model all land within 3 points of FIT despite very different assumptions and parameter counts (22 to 365), and all three locate the same resonance frequencies. Agreement across structurally unrelated methods is the actual evidence that 303/631/1516 Hz are physical, not an artifact of one estimator.
+- **A non-physical pole is visible, not hidden.** The 8th-order state-space model contains a pole pair with no physical interpretation, which happens to be nearly cancelled by a zero pair at almost the same location — the model is honest about this rather than silently absorbing it into a "clean" low-order fit. It is one reason ARMAX (fewer, all-physical poles) was preferred over the higher-FIT alternatives.
+- **The transfer-function suspension model's ~40 % error is diagnosed, not just reported.** Same `K`, `ζ`, `ωn` as the state-space model, but `lsim` starts it from zero initial conditions instead of the measured starting point — the error vanishes once that is accounted for, confirming it is a simulation artifact and not a parameter problem.
 
 ## Project parts
 
@@ -102,11 +112,12 @@ A step experiment calibrates the PRBS, then four model structures are estimated 
 | Identification | System Identification Toolbox (`armax`, `bj`, `impulseest`, `ssest`) |
 | Signal processing | Signal Processing Toolbox (`butter`, `filtfilt`) |
 | Model analysis | Control System Toolbox (`tf`, `ss`, `lsim`, `bode`) |
+| Documentation | LaTeX |
 
 ## Repository layout
 
 ```
-Dynamic-System-Identification
+System-Identification-MATLAB
 ├── suspension-step-regression/   # part 1: script, model, README, assets/
 ├── suspension-chirp/             # part 2: script, model, README, assets/
 ├── hdd-parametric/               # part 3: scripts, signal generator, model, README, assets/
