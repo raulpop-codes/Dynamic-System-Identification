@@ -36,6 +36,33 @@ FIT values above are all computed the same way, by simulation on the unfiltered 
 | FIR | ![](assets/hdd_fir_compare.png) | ![](assets/hdd_fir_residuals.png) |
 | State space | ![](assets/hdd_ss_compare.png) | ![](assets/hdd_ss_residuals.png) |
 
+## Model interpretation
+
+The four structures are compared on more than FIT, because FIT alone can't distinguish a correct model from an overfit one.
+
+**The three resonance modes agree across every structure**, despite very different assumptions and parameter counts:
+
+| Mode | ARMAX | Box–Jenkins | State space (continuous) |
+|---|---|---|---|
+| 1 | 303.5 Hz, ζ = 0.050 | 303.2 Hz, ζ = 0.051 | 303.0 Hz, ζ = 0.051 |
+| 2 | 630.8 Hz, ζ = 0.035 | 630.0 Hz, ζ = 0.033 | 630.0 Hz, ζ = 0.035 |
+| 3 | 1516 Hz, ζ = 0.031 | 1516.2 Hz, ζ = 0.030 | 1515.6 Hz, ζ = 0.033 |
+
+Three unrelated estimators landing within a percent of each other on frequency and damping is the actual evidence that these modes are physical, not an artifact of the structure chosen.
+
+**The static gain also agrees**, across all four models and against a rough experimental sanity check (≈165 nm over 1.5 V between the two operating levels, ≈110 nm/V):
+
+| Model | K [nm/V] |
+|---|---|
+| ARMAX | 115.42 |
+| Box–Jenkins | 115.24 |
+| FIR | 120.60 |
+| State space | 112.92 |
+
+**Not every pole is physical, and the state-space model doesn't hide it.** Its 8th order extracts the three expected resonances plus a fourth pole pair at ≈3.16 kHz with no physical counterpart — nearly cancelled by a zero pair at almost the same frequency, contributing little to the response. ARMAX, at order 8 but only 22 free parameters against the state-space model's 89, doesn't produce this spurious pair, which is part of why it was preferred even though its FIT is only marginally the best.
+
+**FIR is the structure-free check.** It assumes nothing about model order, so its agreement with the other three on FIT (80.33 %, within 2.5 points) is independent evidence that 82–83 % is close to the ceiling for this data, not a number produced by a lucky choice of ARMAX orders.
+
 ## Files
 
 | File | Role |
