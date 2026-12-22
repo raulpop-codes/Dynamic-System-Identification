@@ -106,7 +106,7 @@ A step experiment calibrates the PRBS, then four model structures are estimated 
 ## Repository layout
 
 ```
-System-Identification-MATLAB
+Dynamic-System-Identification
 ├── suspension-step-regression/   # part 1: script, model, README, assets/
 ├── suspension-chirp/             # part 2: script, model, README, assets/
 ├── hdd-parametric/               # part 3: scripts, signal generator, model, README, assets/
