@@ -29,6 +29,10 @@ The transfer-function simulation has the same parameters but a much larger error
 
 ![Transfer-function model validation](assets/suspension_step_validation_tf.png)
 
+## Limitations
+
+The regression line is fit to only five peaks: enough to constrain a straight line, but each one is a single noisy sample of a continuous decay, so the slope — and with it `ζ·ωn` — is more sensitive to which peaks are picked than a method using the full time series would be. The [chirp experiment](../suspension-chirp) estimates the same model from a completely different signal and method, and both converge to validation errors under the same 10 % threshold, which is the actual check on this method, not the single ε_MPN number above.
+
 ## Files
 
 | File | Role |
